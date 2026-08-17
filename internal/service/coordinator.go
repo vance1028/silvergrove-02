@@ -216,7 +216,7 @@ func (c *Coordinator) ReleaseSpace(bookingID, actor, actorRole string) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 
-	if actorRole != domain.RoleFreightSupervisor {
+	if actorRole != domain.RoleCarrierRelease {
 		return fmt.Errorf("%w: role %s cannot release space", domain.ErrUnauthorized, actorRole)
 	}
 	b, ok := c.store.GetBooking(bookingID)
